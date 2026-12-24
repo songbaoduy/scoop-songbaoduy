@@ -3,13 +3,14 @@
     "description": "Portable Chromium browser (Ardia) with Arc's sidebar, built-in uBlock Origin, and persistent UserData stored inside Scoop.",
     "homepage": "https://ardia.dev",
     "license": "GPL-3.0-only",
+    "depends": "innounp",
     "architecture": {
         "64bit": {
-            "url": "https://github.com",
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-x64-setup.exe",
             "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
         },
         "arm64": {
-            "url": "https://github.com",
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-arm64-setup.exe",
             "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
         }
     },
@@ -44,16 +45,15 @@
         "ARDIA_DATA_DIR": "$persist_dir\\UserData"
     },
     "checkver": {
-        "url": "https://github.com",
-        "regex": "/releases/tag/v([\\d.]+)"
+        "github": "https://github.com/ardia-browser/ardia"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com"
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
             },
             "arm64": {
-                "url": "https://github.com"
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
             }
         },
         "hash": {
