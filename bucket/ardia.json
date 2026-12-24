@@ -5,15 +5,21 @@
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-x64-setup.exe",
+            "url": "https://github.com",
             "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
         },
         "arm64": {
-            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-arm64-setup.exe",
+            "url": "https://github.com",
             "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
         }
     },
-    "innosetup": true,
+    "pre_install": [
+        "innounp -x -b -d\"$dir\\_tmp\" \"$dir\\$fname\" \"{tmp}\\Ardia.exe\" | Out-Null",
+        "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
+        "$tmpExe = Get-ChildItem \"$dir\\_tmp\" -Recurse -Filter \"Ardia.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1",
+        "if (!(Test-Path \"$dir\\Ardia.exe\") -and $tmpExe) { Move-Item $tmpExe.FullName \"$dir\\Ardia.exe\" -Force }",
+        "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
     "post_install": [
         "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
         "if ((Test-Path $first) -and !(Test-Path $main)) { Rename-Item $first 'Ardia.ico' }",
@@ -38,16 +44,16 @@
         "ARDIA_DATA_DIR": "$persist_dir\\UserData"
     },
     "checkver": {
-        "url": "https://github.com/ardia-browser/ardia/releases/latest",
+        "url": "https://github.com",
         "regex": "/releases/tag/v([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
+                "url": "https://github.com"
             },
             "arm64": {
-                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
+                "url": "https://github.com"
             }
         },
         "hash": {
