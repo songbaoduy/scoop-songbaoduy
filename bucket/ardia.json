@@ -2,7 +2,6 @@
     "version": "0.2.53",
     "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents.",
     "homepage": "https://ardia.dev",
-    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/ardia.ico",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
