@@ -13,7 +13,12 @@
             "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
         }
     },
-    "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
+    "innosetup": true,
+    "post_install": [
+        "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
+        "if ((Test-Path $first) -and !(Test-Path $main)) { Rename-Item $first 'Ardia.ico' }",
+        "Remove-Item (Join-Path $dir 'Ardia,*.ico') -ErrorAction SilentlyContinue"
+    ],
     "persist": "UserData",
     "bin": [
         [
