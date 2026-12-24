@@ -1,0 +1,53 @@
+{
+    "version": "0.2.52",
+    "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents.",
+    "homepage": "https://ardia.dev",
+    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/ardia.ico",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-windows-x64-setup.exe",
+            "hash": "10e39aff5b8e2c958050e5c8e152e315780adaae6b9bf2975e6ce5d7f1e47111"
+        },
+        "arm64": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-windows-arm64-setup.exe",
+            "hash": "f5b87eb71f197609495f2829d1f531310c060f8d69021bc2a383445fd7a97cc0"
+        }
+    },
+    "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
+    "persist": "UserData",
+    "bin": [
+        [
+            "Ardia.exe",
+            "ardia",
+            "--user-data-dir=\"$persist_dir\\UserData\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Ardia.exe",
+            "Ardia",
+            "--user-data-dir=\"$persist_dir\\UserData\""
+        ]
+    ],
+    "env_set": {
+        "ARDIA_DATA_DIR": "$persist_dir\\UserData"
+    },
+    "checkver": {
+        "url": "https://github.com/ardia-browser/ardia/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
