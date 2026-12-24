@@ -1,6 +1,6 @@
 {
     "version": "0.2.53",
-    "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents.",
+    "description": "Portable Chromium browser (Ardia) with Arc's sidebar, built-in uBlock Origin, and persistent UserData stored inside Scoop.",
     "homepage": "https://ardia.dev",
     "license": "GPL-3.0-only",
     "architecture": {
