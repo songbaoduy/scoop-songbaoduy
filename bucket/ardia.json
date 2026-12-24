@@ -15,11 +15,15 @@
         }
     },
     "pre_install": [
-        "innounp -x -b -d\"$dir\\_tmp\" \"$dir\\$fname\" \"{tmp}\\Ardia.exe\" | Out-Null",
+        "innounp -x -b -y -d\"$dir\\_tmp\" \"$dir\\$fname\" \"{tmp}\\*\" | Out-Null",
         "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
-        "$tmpExe = Get-ChildItem \"$dir\\_tmp\" -Recurse -Filter \"Ardia.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1",
-        "if (!(Test-Path \"$dir\\Ardia.exe\") -and $tmpExe) { Move-Item $tmpExe.FullName \"$dir\\Ardia.exe\" -Force }",
-        "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue"
+        "Get-ChildItem \"$dir\\_tmp\" -Recurse -File -Include '*.exe', '*.dll' | ForEach-Object {",
+        "    if (!(Test-Path \"$dir\\$($_.Name)\")) { Move-Item $_.FullName \"$dir\\$($_.Name)\" }",
+        "}",
+        "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "foreach ($file in 'Ardia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll') {",
+        "    if (!(Test-Path \"$dir\\$file\")) { throw \"Extraction incomplete: $file is missing\" }",
+        "}"
     ],
     "post_install": [
         "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
