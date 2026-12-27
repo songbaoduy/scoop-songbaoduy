@@ -1,63 +1,56 @@
 {
-  "version": "0.2.53",
-  "description": "Portable Chromium browser (Ardia) with Scoop-persisted UserData and a per-PC shared-profile launcher.",
-  "homepage": "https://ardia.dev",
-  "license": "GPL-3.0-only",
-  "depends": "innounp",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-x64-setup.exe",
-      "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
-    },
-    "arm64": {
-      "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-arm64-setup.exe",
-      "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
-    }
-  },
-  "pre_install": [
-    "innounp -x -b -y -d\"$dir\\_tmp\" \"$dir\\$fname\" \"{tmp}\\*\" | Out-Null",
-    "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
-    "Get-ChildItem \"$dir\\_tmp\" -Recurse -File -Include '*.exe', '*.dll' | ForEach-Object {",
-    "    if (!(Test-Path \"$dir\\$($_.Name)\")) { Move-Item $_.FullName \"$dir\\$($_.Name)\" }",
-    "}",
-    "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue",
-    "foreach ($file in 'Ardia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll') {",
-    "    if (!(Test-Path \"$dir\\$file\")) { throw \"Extraction incomplete: $file is missing\" }"
-  ],
-  "post_install": [
-    "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
-    "if ((Test-Path $first) -and !(Test-Path $main)) { Rename-Item $first 'Ardia.ico' }",
-    "Remove-Item (Join-Path $dir 'Ardia,*.ico') -ErrorAction SilentlyContinue",
-    "[IO.File]::WriteAllBytes((Join-Path $dir 'Ardia-SharedProfile.ps1'), [Convert]::FromBase64String('JEVycm9yQWN0aW9uUHJlZmVyZW5jZSA9ICdTdG9wJwoKdHJ5IHsKICAgIGlmIChbc3RyaW5nXTo6SXNOdWxsT3JXaGl0ZVNwYWNlKCRlbnY6Um9vdCkpIHsKICAgICAgICB0aHJvdyAnVGhlIFJvb3QgZW52aXJvbm1lbnQgdmFyaWFibGUgaXMgbm90IGRlZmluZWQgZm9yIHRoaXMgV2luZG93cyB1c2VyLicKICAgIH0KCiAgICAkcGVyc2lzdFByb2ZpbGUgPSBKb2luLVBhdGggJGVudjpSb290ICdTb2Z0d2FyZVxBcHBsaWNhdGlvblxTY29vcFxwZXJzaXN0XGFyZGlhXFVzZXJEYXRhJwogICAgJGFwcEV4ZSA9IEpvaW4tUGF0aCAkUFNTY3JpcHRSb290ICdBcmRpYS5leGUnCiAgICAkbG9jYWxBcmRpYURpciA9IEpvaW4tUGF0aCAkZW52OkxPQ0FMQVBQREFUQSAnQXJkaWEnCiAgICAkbG9jYWxQcm9maWxlID0gSm9pbi1QYXRoICRsb2NhbEFyZGlhRGlyICdVc2VyIERhdGEnCiAgICAkZnN1dGlsID0gSm9pbi1QYXRoICRlbnY6V0lORElSICdTeXN0ZW0zMlxmc3V0aWwuZXhlJwoKICAgIGlmICghKFRlc3QtUGF0aCAtTGl0ZXJhbFBhdGggJHBlcnNpc3RQcm9maWxlIC1QYXRoVHlwZSBDb250YWluZXIpKSB7CiAgICAgICAgdGhyb3cgIlRoZSBzaGFyZWQgQXJkaWEgcHJvZmlsZSBpcyB1bmF2YWlsYWJsZTogJHBlcnNpc3RQcm9maWxlIgogICAgfQogICAgaWYgKCEoVGVzdC1QYXRoIC1Ma
-    "[IO.File]::WriteAllBytes((Join-Path $dir 'Ardia-SharedProfile.cmd'), [Convert]::FromBase64String('QGVjaG8gb2ZmCnNldGxvY2FsCnBvd2Vyc2hlbGwuZXhlIC1Ob1Byb2ZpbGUgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLUZpbGUgIiV+ZHAwQXJkaWEtU2hhcmVkUHJvZmlsZS5wczEiCmV4aXQgL2IgJUVSUk9STEVWRUwlCg=='))"
-  ],
-  "persist": "UserData",
-  "bin": [
-    [
-      "Ardia-SharedProfile.cmd",
-      "ardia"
-    ]
-  ],
-  "shortcuts": [
-    [
-      "Ardia-SharedProfile.cmd",
-      "Ardia"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/ardia-browser/ardia"
-  },
-  "autoupdate": {
+    "version": "0.2.53",
+    "description": "Portable Chromium browser (Ardia) with Arc's sidebar, built-in uBlock Origin, and persistent UserData stored inside Scoop.",
+    "homepage": "https://ardia.dev",
+    "license": "GPL-3.0-only",
+    "depends": "innounp",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
-      },
-      "arm64": {
-        "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
-      }
+        "64bit": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-x64-setup.exe",
+            "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
+        },
+        "arm64": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-arm64-setup.exe",
+            "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
+        }
     },
-    "hash": {
-      "url": "$url.sha256"
-    }
-  }
-}
+    "pre_install": [
+        "innounp -x -b -y -d\"$dir\\_tmp\" \"$dir\\$fname\" \"{tmp}\\*\" | Out-Null",
+        "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
+        "Get-ChildItem \"$dir\\_tmp\" -Recurse -File -Include '*.exe', '*.dll' | ForEach-Object {",
+        "    if (!(Test-Path \"$dir\\$($_.Name)\")) { Move-Item $_.FullName \"$dir\\$($_.Name)\" }",
+        "}",
+        "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "foreach ($file in 'Ardia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll') {",
+        "    if (!(Test-Path \"$dir\\$file\")) { throw \"Extraction incomplete: $file is missing\" }",
+        "}",
+        "$launcherPath = Join-Path $dir 'Ardia-Portable.cmd'",
+        "$launcherLines = @(",
+        "    '@echo off',",
+        "    'setlocal',",
+        "    'if not defined Root (',",
+        "    '    echo [Ardia] The Root environment variable is not defined.',",
+        "    '    echo Expected it to point to the shared Root folder, for example D:\\Root.',",
+        "    '    pause',",
+        "    '    exit /b 2',",
+        "    ')',",
+        "    'set \"SCOOP_ROOT=%Root%\\Software\\Application\\Scoop\"',",
+        "    'set \"APP_DIR=%SCOOP_ROOT%\\apps\\ardia\\current\"',",
+        "    'set \"APP=%APP_DIR%\\Ardia.exe\"',",
+        "    'set \"ARDIA_DATA_DIR=%SCOOP_ROOT%\\persist\\ardia\\UserData\"',",
+        "    'if not exist \"%APP%\" (',",
+        "    '    echo [Ardia] Cannot find the shared executable: %APP%',",
+        "    '    echo Check that the network drive is connected and the Root path is correct.',",
+        "    '    pause',",
+        "    '    exit /b 3',",
+        "    ')',",
+        "    'if not exist \"%ARDIA_DATA_DIR%\" mkdir \"%ARDIA_DATA_DIR%\"',",
+        "    'if not exist \"%ARDIA_DATA_DIR%\" (',",
+        "    '    echo [Ardia] Cannot access or create the shared profile: %ARDIA_DATA_DIR%',",
+        "    '    pause',",
+        "    '    exit /b 4',",
+        "    ')',",
+        "    'start \"\" /D \"%APP_DIR%\" \"%APP%\" --user-data-dir=\"%ARDIA_DATA_DIR%\" %*',",
+        "    'if errorlevel 1 (',",
+        "    '    echo [Ardia] Windows could not start the application.',",
+        "    '    pause',",
