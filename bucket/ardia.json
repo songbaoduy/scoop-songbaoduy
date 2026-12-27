@@ -23,42 +23,7 @@
         "Remove-Item \"$dir\\_tmp\" -Recurse -Force -ErrorAction SilentlyContinue",
         "foreach ($file in 'Ardia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll') {",
         "    if (!(Test-Path \"$dir\\$file\")) { throw \"Extraction incomplete: $file is missing\" }",
-        "}",
-        "$launcherPath = Join-Path $dir 'Ardia-Portable.cmd'",
-        "$launcherLines = @(",
-        "    '@echo off',",
-        "    'setlocal',",
-        "    'if not defined Root (',",
-        "    '    echo [Ardia] The Root environment variable is not defined.',",
-        "    '    echo Expected it to point to the shared Root folder, for example D:\\Root.',",
-        "    '    pause',",
-        "    '    exit /b 2',",
-        "    ')',",
-        "    'set \"SCOOP_ROOT=%Root%\\Software\\Application\\Scoop\"',",
-        "    'set \"APP_DIR=%SCOOP_ROOT%\\apps\\ardia\\current\"',",
-        "    'set \"APP=%APP_DIR%\\Ardia.exe\"',",
-        "    'set \"ARDIA_DATA_DIR=%SCOOP_ROOT%\\persist\\ardia\\UserData\"',",
-        "    'if not exist \"%APP%\" (',",
-        "    '    echo [Ardia] Cannot find the shared executable: %APP%',",
-        "    '    echo Check that the network drive is connected and the Root path is correct.',",
-        "    '    pause',",
-        "    '    exit /b 3',",
-        "    ')',",
-        "    'if not exist \"%ARDIA_DATA_DIR%\" mkdir \"%ARDIA_DATA_DIR%\"',",
-        "    'if not exist \"%ARDIA_DATA_DIR%\" (',",
-        "    '    echo [Ardia] Cannot access or create the shared profile: %ARDIA_DATA_DIR%',",
-        "    '    pause',",
-        "    '    exit /b 4',",
-        "    ')',",
-        "    'start \"\" /D \"%APP_DIR%\" \"%APP%\" --user-data-dir=\"%ARDIA_DATA_DIR%\" %*',",
-        "    'if errorlevel 1 (',",
-        "    '    echo [Ardia] Windows could not start the application.',",
-        "    '    pause',",
-        "    '    exit /b 5',",
-        "    ')',",
-        "    'exit /b 0'",
-        ")",
-        "Set-Content -LiteralPath $launcherPath -Value $launcherLines -Encoding ASCII"
+        "}"
     ],
     "post_install": [
         "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
@@ -75,10 +40,9 @@
     ],
     "shortcuts": [
         [
-            "Ardia-Portable.cmd",
+            "Ardia.exe",
             "Ardia",
-            "",
-            "Ardia.exe"
+            "--user-data-dir=\"$persist_dir\\UserData\""
         ]
     ],
     "env_set": {
