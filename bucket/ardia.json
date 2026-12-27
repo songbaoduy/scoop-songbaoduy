@@ -54,3 +54,50 @@
         "    'if errorlevel 1 (',",
         "    '    echo [Ardia] Windows could not start the application.',",
         "    '    pause',",
+        "    '    exit /b 5',",
+        "    ')',",
+        "    'exit /b 0'",
+        ")",
+        "Set-Content -LiteralPath $launcherPath -Value $launcherLines -Encoding ASCII"
+    ],
+    "post_install": [
+        "$first = Join-Path $dir 'Ardia,1.ico'; $main = Join-Path $dir 'Ardia.ico'",
+        "if ((Test-Path $first) -and !(Test-Path $main)) { Rename-Item $first 'Ardia.ico' }",
+        "Remove-Item (Join-Path $dir 'Ardia,*.ico') -ErrorAction SilentlyContinue"
+    ],
+    "persist": "UserData",
+    "bin": [
+        [
+            "Ardia.exe",
+            "ardia",
+            "--user-data-dir=\"$persist_dir\\UserData\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Ardia-Portable.cmd",
+            "Ardia",
+            "",
+            "Ardia.exe"
+        ]
+    ],
+    "env_set": {
+        "ARDIA_DATA_DIR": "$persist_dir\\UserData"
+    },
+    "checkver": {
+        "github": "https://github.com/ardia-browser/ardia"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
