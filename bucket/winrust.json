@@ -10,11 +10,74 @@
         }
     },
     "bin": "WinRust.exe",
+    "shortcuts": [
+        [
+            "winrust.cmd",
+            "WinRust",
+            "",
+            "WinRust.exe"
+        ]
+    ],
     "notes": [
         "Upstream ships a self-contained installer with no /DIR flag, so Scoop only downloads and exposes WinRust.exe.",
-        "Run WinRust.exe in an elevated terminal to pick components, preview with 'WinRust.exe install all --dry-run --json', or test with 'WinRust.exe try 15'.",
+        "Start WinRust from its Start Menu shortcut: it links your settings to the persist folder, then opens WinRust.",
         "Before running 'scoop uninstall winrust', run 'WinRust.exe rollback --yes' as admin to restore Windows components."
     ],
+    "pre_install": [
+        "$launcher = @'",
+        "@echo off",
+        "setlocal",
+        "for %%I in (\"%~dp0..\\..\\..\\persist\\winrust\") do set \"P=%%~fI\"",
+        "set \"SRC=%APPDATA%\\WinRust\"",
+        "if not exist \"%P%\\User\" mkdir \"%P%\\User\"",
+        "if not exist \"%P%\\Shared\" mkdir \"%P%\\Shared\"",
+        "",
+        "rem Link %APPDATA%\\WinRust to the persist folder, once per PC",
+        "dir /al /b \"%APPDATA%\" 2>nul | findstr /x /i \"WinRust\" >nul && goto sync",
+        "if not exist \"%SRC%\" goto link",
+        "dir /b /a \"%P%\\User\" | findstr . >nul || xcopy \"%SRC%\" \"%P%\\User\" /E /I /H /Y >nul",
+        "ren \"%SRC%\" \"WinRust.bak-%RANDOM%\" || goto fail",
+        ":link",
+        "mklink /J \"%SRC%\" \"%P%\\User\" >nul 2>&1 && goto sync",
+        "mklink /D \"%SRC%\" \"%P%\\User\" >nul 2>&1 && goto sync",
+        "net session >nul 2>&1 && goto fail",
+        "powershell -NoProfile -Command \"Start-Process -Verb RunAs -FilePath '%~f0'\"",
+        "exit /b",
+        "",
+        ":sync",
+        "rem Theme, bar and language files: the newer copy wins, the shared copy wins on first run",
+        "set \"PD=%ProgramData%\\WinRust\"",
+        "if not exist \"%PD%\" goto run",
+        "set \"F=style.txt colors.txt side.txt autohide.txt bar-size.txt icon-size.txt bar-opacity.txt align-left.txt start-left.txt floating.txt themes.txt lang.txt glass.txt glass-screens.txt dock-apps.txt oxid-welcome.txt icons.txt windows-looks.txt tray-all.txt alttab-monitor.txt ui-font.txt corners.txt\"",
+        "set \"OPT=/R:1 /W:1 /NJH /NJS /NFL /NDL /NP\"",
+        "if exist \"%LOCALAPPDATA%\\winrust-synced\" (",
+        "    robocopy \"%PD%\" \"%P%\\Shared\" %F% /XO %OPT% >nul",
+        "    robocopy \"%P%\\Shared\" \"%PD%\" %F% /XO %OPT% >nul",
+        ") else (",
+        "    robocopy \"%P%\\Shared\" \"%PD%\" %F% %OPT% >nul",
+        "    robocopy \"%PD%\" \"%P%\\Shared\" %F% /XO %OPT% >nul",
+        "    echo ok>\"%LOCALAPPDATA%\\winrust-synced\"",
+        ")",
+        "",
+        ":run",
+        "start \"\" \"%~dp0WinRust.exe\"",
+        "exit /b",
+        "",
+        ":fail",
+        "echo Could not link the WinRust settings. Close all WinRust programs and run the shortcut again.",
+        "pause",
+        "exit /b 1",
+        "'@",
+        "Set-Content -Path \"$dir\\winrust.cmd\" -Value $launcher -Encoding Ascii"
+    ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $item = Get-Item -LiteralPath \"$env:APPDATA\\WinRust\" -Force -ErrorAction SilentlyContinue",
+            "    if ($item -and $item.LinkType) { $item.Delete() }",
+            "}"
+        ]
+    },
     "checkver": {
         "github": "https://github.com/HuhDept/WinRust"
     },
