@@ -1,42 +1,31 @@
-# Scoop Bucket Template
+# scoop-songbaoduy
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/songbaoduy/scoop-songbaoduy/actions/workflows/ci.yml/badge.svg)](https://github.com/songbaoduy/scoop-songbaoduy/actions/workflows/ci.yml) [![Excavator](https://github.com/songbaoduy/scoop-songbaoduy/actions/workflows/excavator.yml/badge.svg)](https://github.com/songbaoduy/scoop-songbaoduy/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+Personal [Scoop](https://scoop.sh) bucket maintained by [@songbaoduy](https://github.com/songbaoduy).
 
-## How do I use this template?
+## Usage
 
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
+Add the bucket:
 
 ```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+scoop bucket add songbaoduy https://github.com/songbaoduy/scoop-songbaoduy
 ```
 
-## How do I contribute new manifests?
+Install a package:
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+```pwsh
+scoop install songbaoduy/ardia
+```
+
+## Available Packages
+
+| Package | Description |
+| --- | --- |
+| [`ardia`](bucket/ardia.json) | Portable Chromium browser ([Ardia](https://ardia.dev)) with Arc's sidebar, built-in uBlock Origin, and persistent `UserData` stored inside Scoop. |
+
+## Contributing
+
+To add or update a manifest, please read the [Scoop Contributing Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md) and the [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests) wiki page.
+
+You can use [`bucket/app-name.json.template`](bucket/app-name.json.template) as a starting point for new manifests.
